@@ -1,0 +1,5 @@
+"id" :1,
+      "titulo" : "Spaghetti prato principal",
+      "descricao" : "prato feito com muito carinho,toque da cheff e com produtos frescos e macios para consumo",
+      "preço" : R$ 35,00
+      "img": "../IMAGES/Spaghetti.jpg"
