@@ -7,18 +7,19 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="descripition" content="Conheça o melhor espaguete com temperos inesquescíveis">
         <!--Aplica responsividade no site - adapta telas menores-->
+        <link rel="stylesheet" href="../CSS/style.css"> <!-- Linka o código HTML com a página CSS-->
     </head>
 
 
     <body> <!-- CORPO DO SITE - CONTEÚDO VÍSIVEL PARA TODOS -->
         <header> <!-- CABEÇALHO DO CORPO DO SITE -->
             <div>
-                <a href="index.html">Restaurante<span>Spaghetti</span></a>
+                <a href="index.html" class="logo">Restaurante<span>Spaghetti</span></a>
             </div>
                 <nav>
                     <a href="../index.html">Início</a>
                     <a href="sobre.html">Sobre</a>
-                    <a href="cursos.html">Cursos</a>
+                    <a href="cardápio.html">Cursos</a>
                     <a href="contato.html">Contato</a>
                 </nav>
         </header>
@@ -32,14 +33,18 @@
                         <label for="nomeCadastro">Nome</label>
                         <input id="nomeCadastro" type="text" required>
                         <br>
+                        <br>
                         <label for="emailCadastro">E-mail</label>
                         <input id="emailCadastro" type="email" required>
+                        <br>
                         <br>
                         <label for="senhaCadastro">Senha</label>
                         <input id="senhaCadastro" type="password" required>
                         <br>
+                        <br>
                         <label for="confirmarSenhaCadastro">Confirme sua senha</label>
                         <input id="confirmarSenhaCadastro" type="password" required>
+                        <br>
                         <br>
                         <button type="submit">Cadastrar</button>
                     </form>
@@ -52,7 +57,7 @@
         <!---------------------------------------------->
 
         <footer> <!-- RODAPÉ DO CORPO DO SITE -->
-            <p>©2026 Spaghetti. Todos os direitos reservados</p>
+            <p>©2026 RestauranteSpaghetti. Todos os direitos reservados</p>
             <p><a href="contato.html">Entre em contato</a></p>
         </footer>
     </body>
