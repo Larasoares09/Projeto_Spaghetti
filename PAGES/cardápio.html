@@ -7,13 +7,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="descripition" content="Conheça o melhor espaguete com temperos inesquescíveis">
         <!--Aplica responsividade no site - adapta telas menores-->
+        <link rel="stylesheet" href="../CSS/style.css"> <!-- Linka o código HTML com a página CSS-->
     </head>
 
 
     <body> <!-- CORPO DO SITE - CONTEÚDO VÍSIVEL PARA TODOS -->
         <header> <!-- CABEÇALHO DO CORPO DO SITE -->
             <div>
-                <a href="index.html">Restaurante<span>Spaghetti</span></a>
+                <a href="index.html" class="logo">Restaurante<span>Spaghetti</span></a>
             </div>
                 <nav class="menu">
                     <a href="../index.html">Início</a>
@@ -24,38 +25,37 @@
         </header>
 
         <!-- CONTEÚDO DA PÁGINA DO SITE  -->
-         <main>
-                <section>
-                    <h2>Nosso cardápio</h2>
-                     <img src="../IMAGES/Spaghetti.jpg" alt="Spaghetti prato principal">
-                     <h3>Patro principal</h3>
-                      <p> prato feito com muito carinho,toque da cheff e com produtos frescos e macios para consumo</p>
-                </section>
-            <strong>Preço:</strong> R$ 35,00
-            
-         <article>
-            <img src="../IMAGES/hamburger.jpg" alt="Hamburger artesanal">
-            <h3>Hamburger artesanal</h3>
+          <main>
+            <!--Seção dos cursos-->
+            <section class="cardápio">
+                <h2>Nosso Cardápio</h2>
+              <div class="cardápio-grid"> <!--Contâiner para montar as grids dos cursos-->
 
-            <p>Hambúrguer suculento preparado com ingredientes frescos, queijo e molhos especiais.
-            </p>
-            <strong>Preço:</strong> R$ 40,00
-        </article>
-        <article>
 
-            <img src="../IMAGES/Drinkss.jpg" alt="bebidas de alta qualidade e frescas">
-            <h3>Bebidas frescas feita na hora</h3>
-            <p>Bebida refrescante feita com frutas naturais com a prepraração adequada para o frescor</p>
+                <!--Cards dos cursos-->
+                <a href="PAGES/cardápio1" class="cardápio">
+                    <h3>Pratos Principais</h3>
+                    <img src="../IMAGES/Spaghetti.jpg" alt="Prato Principal">                    
+                    <p>Prato feito com muito carinho, toque da Chef e com produtos frescos e macios para consumo!</p>
+                    <strong>Preço:</strong> R$35,00
+                </a>
 
-            <strong>Preço:</strong> R$ 10,00
-        </article>
-            <img src="../IMAGES/Massas.jpg" alt="Massas saborosas e com um toque da casa">
-            <h3>Massas suculentas com molho da casa e feito com o toque da cheff</h3>
-            <p> Massas acompanhadas de molhos deliciosos e com aroma de ficar na mente</p>
-               <strong>Preço:</strong> alternando R$ 25,00 dependendo dos adicionais
-         </main>
-       
+                <a href="PAGES/cardápio2" class="cardápio">
+                    <h3>Hambúrguer Artesanal</h3>
+                    <img src="../IMAGES/hamburger.jpg" alt="Hambúrguer da casa">
+                    <p>Hambúrguer suculento preparado com ingredientes frescos e molhos especiais!</p>
+                    <strong>Preço:</strong> R$40,00
+                </a>
 
+                <a href="PAGES/cardápio3"  class="cardápio">
+                    <h3>Bebidas frescas</h3>
+                    <img src="../IMAGES/Massas.jpg" alt="Massas saborosas e com toque da casa!">
+                    <p>Massas acompanhadas com molhos deliciosos e com aroma de ficar na mente!</p>
+                    <strong>Preço:</strong> R$25,00
+                </a>
+              </div>
+            </section>
+        </main>
         <!---------------------------------------------->
 
         <footer> <!-- RODAPÉ DO CORPO DO SITE -->
