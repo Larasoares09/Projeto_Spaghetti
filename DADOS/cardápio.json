@@ -10,7 +10,7 @@
       "id" :2,
        "titulo" : "Hamburguer artesanal",
       "descricao" : "Hambúrguer suculento preparado com ingredientes frescos, queijo e molhos especiais",
-      "preço" : 40 ,
+      "preço" : 27 ,
       "img": "../IMAGES/hamburger.jpg"
        }
 
