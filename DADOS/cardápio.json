@@ -1,0 +1,31 @@
+{
+      "id" :1,
+      "titulo" : "Spaghetti prato principal",
+      "descricao" : "prato feito com muito carinho,toque da cheff e com produtos frescos e macios para consumo",
+      "preço" : 35 ,
+      "img": "../IMAGES/Spaghetti.jpg"
+       }
+
+{ 
+      "id" :2,
+       "titulo" : "Hamburguer artesanal",
+      "descricao" : "Hambúrguer suculento preparado com ingredientes frescos, queijo e molhos especiais",
+      "preço" : 27 ,
+      "img": "../IMAGES/hamburger.jpg"
+       }
+
+{
+      "id" :3,
+       "titulo" : "bebidas de alta qualidade e frescas",
+      "descricao" : "Bebida refrescante feita com frutas naturais com a preparação adequada para o frescor",
+      "preço" : 10 ,
+      "img": "../IMAGES/Drinkss.jpg"
+}
+
+{
+      "id" :4,
+       "titulo" : "Massas saborosas e com um toque da casa",
+      "descricao" : "Massas acompanhadas de molhos deliciosos e com aroma de ficar na mente",
+      "preço" :  25 ,
+      "img": "../IMAGES/Massas.jpg"
+}
