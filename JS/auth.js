@@ -1,4 +1,4 @@
-const formcadastro = document.getElementById("formcadastro")
+const formcadastro = document.getElementById("FormCadastro")
 const mensagem = document.getElementById("mensagemCadastro")
 
 // CRIA UMA VARIAVEL PARA RECEBER A URL DA REQUISICAO API
@@ -10,16 +10,17 @@ if(formcadastro){
     formcadastro.addEventListener("submit" , async function(evento){
         evento.preventDefault() //evita que o for atualize a pagina
 
-        const nome = document.getElementById("nomecadastro");
-        const email = document.getElementById("emailCadastro");
-        const senha = document.getElementById("senhaCadastro");
-        const confirmarsenha = document.getElementById("confirmarSenhaCadastro")
+        const nome = document.getElementById("nomeCadastro").value;
+        const email = document.getElementById("emailCadastro").value;
+        const senha = document.getElementById("senhaCadastro").value;
+        const confirmarsenha = document.getElementById("confirmarSenhaCadastro").value
+        console.log(nome,email,senha)
 
         // acessar o paragrafo e limpa ele
-        mensagemcadastro.textContent = ""
+        mensagemCadastro.textContent = ""
 
         // validacao - campo vazio > interrompe
-        if(nome || !email || !senha || !confirmarsenha){
+        if(!nome || !email || !senha || !confirmarsenha){
             mensagem.textContent = "Preencha todos os campos!"
             return
         }
@@ -31,7 +32,7 @@ if(formcadastro){
 
     try{
        //Enviar os dados para o servidor
-       const reposta = await fetch(`${API_URL}/cadastro`, {
+       const resposta = await fetch(`${API_URL}/cadastro`, {
           method: "POST",
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify({nome,email,senha})
@@ -57,7 +58,7 @@ const formLogin = document.getElementById("formLogin")
 
 if(formLogin){
     //Escuta o envio do form
-    formLogin.addEventListener("submit", function(event){
+    formLogin.addEventListener("submit", async function(event){
         event.preventDefault(); // Cancela o recarregamento
 
         //Le o que o usuario digitou
@@ -74,7 +75,7 @@ if(formLogin){
             //Envia os dados para o servidor via POST
             const resposta = await fetch(`${API_URL/login}`,{
               method: POST,
-              headers: {"Content-Type","application/json"},
+              headers: {"Content-Type":"application/json"},
               credentials: "include",
               // Necessário para os cookies da sessão funcionarem
               body: JSON.stringify({email,senha})

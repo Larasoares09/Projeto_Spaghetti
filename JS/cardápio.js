@@ -3,10 +3,10 @@
 =================================*/
 
 // Onde  os cards vão aparecer
-const listaCursos = document.querySelector("#listaCardápio");
+const listaCardápio = document.querySelector("#listaCardápio");
 
 // Campo de buscas
-const buscaCursos = document.querySelector("#buscaCardápio");
+const buscaCardápio = document.querySelector("#buscaCardápio");
 
 /* ==============================
 2) Pegar os elementos no HTML
@@ -22,7 +22,7 @@ function carregarCardápio(){
     const resposta = fetch("../DATA/cardápio.json");
     
     // transforma o JSON em dados que o JS entenda
-    cursos = resposta.json
+    cardápio = resposta.json
 
     //depois de carregar, ja renderiza na tela
     renderizarCardápio(cardápio);
@@ -51,7 +51,7 @@ function renderizarCardápio(lista){
         <p><strong>CH":</strong>${cardápio.preço}h</p>
         `
         //coloca o CARD dentro da lista de cardápio
-        listaCursos.appendChild(card);
+        listaCardápio.appendChild(card);
 
         // evento do botão de "Ver detalhes"
         const btn = card.querySelector("#btn-detalhes");
@@ -63,15 +63,13 @@ function renderizarCardápio(lista){
 
 /*=======================
 5)Busca: filtrar a lista quando digitar */
-buscaCursos.addEventListener("input", function(){
+buscaCardápio.addEventListener("input", function(){
     // pega o texto digitado no campo de busca e guarda dentro da variavel
-    const texto = buscaCursos.value.toLowerCase();
+    const texto = buscaCardápio.value.toLowerCase();
 
     const filtrados = cardápio.filter((texto)=>
     curso.titulo.toLowerCase().includes(texto));
 
     renderizarCardápio(filtrados);
 })
-
-/*=============================
-6) Chama a funcão para iniciar
+carregarCardápio();
