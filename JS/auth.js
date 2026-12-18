@@ -1,102 +1,112 @@
-const formcadastro = document.getElementById("FormCadastro")
-const mensagem = document.getElementById("mensagemCadastro")
 
-// CRIA UMA VARIAVEL PARA RECEBER A URL DA REQUISICAO API
-const API_URL = "http://localhost:3000"
-//use localhost para desenvolvimento local
-// use o link do render para produção / quando publicar o site
+const formcadastro = document.getElementById("FormCadastro");
+const mensagem = document.getElementById("mensagemCadastro");
 
-if(formcadastro){
-    formcadastro.addEventListener("submit" , async function(evento){
-        evento.preventDefault() //evita que o for atualize a pagina
+// URL da requisição API
+const API_URL = "http://localhost:3000";
+
+if (formcadastro) {
+    formcadastro.addEventListener("submit", async function(evento) {
+        evento.preventDefault();
 
         const nome = document.getElementById("nomeCadastro").value;
         const email = document.getElementById("emailCadastro").value;
         const senha = document.getElementById("senhaCadastro").value;
-        const confirmarsenha = document.getElementById("confirmarSenhaCadastro").value
-        console.log(nome,email,senha)
+        const confirmarsenha = document.getElementById("confirmarSenhaCadastro").value;
 
-        // acessar o paragrafo e limpa ele
-        mensagemCadastro.textContent = ""
+        console.log(nome, email, senha);
 
-        // validacao - campo vazio > interrompe
-        if(!nome || !email || !senha || !confirmarsenha){
-            mensagem.textContent = "Preencha todos os campos!"
-            return
-        }
-        // VALIDACAO - Senhas diferentes > interrompe
-        if(senha !== confirmarsenha){
-            mensagem.textContent = "As senhas não são iguais"
-            return
+        // Limpa a mensagem
+        mensagem.textContent = "";
+
+        // Validação dos campos vazios
+        if (!nome || !email || !senha || !confirmarsenha) {
+            mensagem.textContent = "Preencha todos os campos!";
+            return;
         }
 
-    try{
-       //Enviar os dados para o servidor
-       const resposta = await fetch(`${API_URL}/cadastro`, {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({nome,email,senha})
-       });
+        // Validação das senhas
+        if (senha !== confirmarsenha) {
+            mensagem.textContent = "As senhas não são iguais!";
+            return;
+        }
 
-       //Le a resposta como objeto JS
-       const dados = resposta.json();
+        try {
+            // Enviar os dados para o servidor
+            const resposta = await fetch(`${API_URL}/cadastro`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nome, email, senha })
+            });
 
-       //Exibe mensagem de sucesso JS
-       mensagem.textContent = dados.mensagem || dados.erro
+            // Lê a resposta como objeto JS
+            const dados = await resposta.json();
 
-       //200 - 299 = sucesso > limpa o form
-       if(resposta.ok){
-        formcadastro.resert()
-       }
-    } catch(erro){
-        mensagem.textContent = erro  
-  }
-   }) 
+            // Exibe mensagem de sucesso ou erro
+            mensagem.textContent = dados.mensagem || dados.erro;
+
+            // Se der certo, limpa o formulário
+            if (resposta.ok) {
+                formcadastro.reset();
+            }
+
+        } catch (erro) {
+            console.log(erro);
+            mensagem.textContent = "Erro ao conectar com o servidor!";
+        }
+    });
 }
 
-const formLogin = document.getElementById("formLogin")
 
-if(formLogin){
-    //Escuta o envio do form
-    formLogin.addEventListener("submit", async function(event){
-        event.preventDefault(); // Cancela o recarregamento
+// LOGIN
+const formLogin = document.getElementById("formLogin");
 
-        //Le o que o usuario digitou
-         const email = document.getElementById("emailLogin").value;
+if (formLogin) {
+    // Escuta o envio do formulário
+    formLogin.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        // Lê o que o usuário digitou
+        const email = document.getElementById("emailLogin").value;
         const senha = document.getElementById("senhaLogin").value;
         const mensagem = document.getElementById("mensagemLogin");
 
-        if(email || !senha){
-           mensagem.textContent = "Preencha e-mail e senha"
-        return 
+        // Validação dos campos
+        if (!email || !senha) {
+            mensagem.textContent = "Preencha e-mail e senha!";
+            return;
         }
 
-        try{
-            //Envia os dados para o servidor via POST
-            const resposta = await fetch(`${API_URL/login}`,{
-              method: POST,
-              headers: {"Content-Type":"application/json"},
-              credentials: "include",
-              // Necessário para os cookies da sessão funcionarem
-              body: JSON.stringify({email,senha})
+        try {
+            // Envia os dados para o servidor via POST
+            const resposta = await fetch(`${API_URL}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({ email, senha })
             });
 
-            //le a resposta do servidor como objeto JS
+            // Lê a resposta do servidor
             const dados = await resposta.json();
 
-            //Exibe a mensagem de sucesso ou erro retomada pelo API
-            mensagem.textContent = dados.mensagem || dados.erro
+            // Exibe mensagem de sucesso ou erro
+            mensagem.textContent = dados.mensagem || dados.erro;
 
-            //Login OK -> redireciona para pagina de cursos
-             if(resposta.ok){
-                 window.location.href = "../PAGES/cardápio.html";
-             }
-        } catch(erro){
+            // Login realizado com sucesso
+            if (resposta.ok) {
+                window.location.href = "../PAGES/cardápio.html";
+            }
+
+        } catch (erro) {
             console.log(erro);
-            mensagem.textContent="Erro ao conectar com o servidor!"
-               //aparece no paragrafo para o usuario
+            mensagem.textContent = "Erro ao conectar com o servidor!";
         }
-    })
+    });
 }
+
             
  
